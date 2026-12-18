@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { firma, tjenester } from "@/innhold/nettsted";
 import Header from "@/components/Header";
@@ -7,10 +7,9 @@ import Footer from "@/components/Footer";
 import RingKnapp from "@/components/RingKnapp";
 import Avdekk from "@/components/Avdekk";
 
-const fraunces = Fraunces({
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  axes: ["opsz", "SOFT"],
+  variable: "--font-schibsted",
   display: "swap",
 });
 const instrument = Instrument_Sans({
@@ -73,7 +72,7 @@ const strukturertData = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nb" className={`${fraunces.variable} ${instrument.variable}`}>
+    <html lang="nb" className={`${schibsted.variable} ${instrument.variable}`}>
       <body className="font-sans">
         <a
           href="#innhold"

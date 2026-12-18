@@ -11,7 +11,7 @@
   --color-rod: #e5124a;
   --color-rod-mork: #b80d3a;
 
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
 
   --animate-sakte-zoom: sakte-zoom 22s ease-out both;
@@ -37,6 +37,14 @@ body {
 ::selection {
   background: var(--color-rod);
   color: white;
+}
+
+/* Overskriftsfonten er fet som standard. Ligger i base, så font-* og tracking-* i klassene vinner. */
+@layer base {
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
 }
 
 /* Spredte versaler som i logoen: «M U R  O G  F L I S» */

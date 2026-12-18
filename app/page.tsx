@@ -26,7 +26,7 @@ export default function Forside() {
           loop
           playsInline
           preload="metadata"
-          poster="/bilder/illustrasjon/hero-bad.jpg"
+          poster="/video/hero-poster.jpg"
           aria-hidden="true"
         >
           <source src="/video/hero.webm" type="video/webm" />
@@ -40,8 +40,8 @@ export default function Forside() {
             <span className="mr-3 inline-block h-px w-8 translate-y-[-0.3em] bg-rod align-middle" />
             {forside.merkelapp}
           </p>
-          <h1 className="vis synlig mt-6 max-w-4xl font-display text-[3.4rem] leading-[0.98] tracking-tight text-balance tekstskygge sm:text-7xl lg:text-[6.5rem]">
-            {forside.tittel}
+          <h1 className="vis synlig mt-6 max-w-4xl font-display text-[clamp(2.4rem,12.5vw,3.4rem)] leading-[0.98] tracking-tight tekstskygge sm:text-7xl lg:text-[6.5rem]">
+            <Tittel tekst={forside.tittel} />
           </h1>
           <p
             className="vis synlig mt-7 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl"
@@ -249,6 +249,18 @@ export default function Forside() {
       </section>
 
       <KontaktSeksjon />
+    </>
+  );
+}
+
+/* Bryter overskriften etter første komma, så «Mur og flis,» står samlet på egen linje. */
+function Tittel({ tekst }: { tekst: string }) {
+  const [forste, ...resten] = tekst.split(", ");
+  if (resten.length === 0) return <>{tekst}</>;
+  return (
+    <>
+      {forste},<br />
+      {resten.join(", ")}
     </>
   );
 }
