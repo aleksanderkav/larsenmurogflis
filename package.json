@@ -1,0 +1,27 @@
+{
+  "name": "larsenmurogflis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nettsiden til Larsen Mur og Flis AS",
+  "scripts": {
+    "dev": "next dev -p 3517",
+    "build": "next build",
+    "start": "next start",
+    "sjekk": "node scripts/sjekk.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "^1.94.0",
+    "resend": "^6.48.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tailwindcss": "^4.3.5",
+    "typescript": "latest"
+  }
+}

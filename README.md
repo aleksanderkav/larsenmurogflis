@@ -1,0 +1,54 @@
+# Larsen Mur og Flis AS, nettsiden
+
+Nettsiden til Larsen Mur og Flis AS. Bygget med Next.js og Tailwind, publisert på Vercel.
+Hver endring som lagres her på GitHub, publiseres automatisk.
+
+## Slik endrer du tekst
+
+All tekst bor i én fil: [`innhold/nettsted.ts`](innhold/nettsted.ts).
+
+1. Åpne fila her på GitHub og trykk på blyanten (Edit).
+2. Endre teksten mellom anførselstegnene `"..."`. La resten stå som det er.
+3. Trykk **Commit changes**. Siden er oppdatert etter et par minutter.
+
+Feiler oppdateringen, blir den forrige versjonen liggende ute. Ingenting blir borte.
+
+## Slik bytter eller legger du til bilder
+
+- Ekte bilder fra jobbene ligger i `public/bilder/prosjekter/`.
+- Illustrasjoner ligger i `public/bilder/illustrasjon/`. De er laget med KI og er merket «Illustrasjon» på siden.
+- Last opp et bilde med **Add file → Upload files** i riktig mappe, og legg det inn i `prosjekter` i `innhold/nettsted.ts`.
+- Stående bilder (3:4) passer best i galleriet. Hold bildene under 1 MB.
+
+Jo flere ekte bilder fra egne jobber, jo bedre. De kan gjerne erstatte illustrasjonene etter hvert.
+
+## Kontaktskjemaet
+
+Skjemaet sender e-post med [Resend](https://resend.com) når disse er satt i Vercel (Settings → Environment Variables):
+
+| Navn | Hva |
+| --- | --- |
+| `RESEND_API_KEY` | Nøkkel fra Resend |
+| `KONTAKT_TIL` | Hvem som får henvendelsene (standard: sindre@larsenmurogflis.no) |
+| `KONTAKT_FRA` | Avsender, på et domene som er verifisert i Resend |
+
+Uten nøkkel åpner skjemaet e-postprogrammet til den besøkende med teksten ferdig utfylt, så ingen henvendelser går tapt.
+
+## Når siden flyttes til larsenmurogflis.no
+
+Siden er stengt for Google så lenge den ligger på en midlertidig adresse. Ved lansering:
+
+1. Legg til domenet i Vercel (Settings → Domains) og pek DNS dit.
+2. Sett `INDEKSER=ja` i Vercel, og deploy på nytt.
+
+## For utviklere
+
+```bash
+npm install
+npm run dev      # http://localhost:3517
+npm run sjekk    # sjekker at bildene finnes og at teksten er uten tankestreker
+npm run build
+```
+
+- `app/` sider og ruter, `components/` byggeklosser, `innhold/` all tekst.
+- Farger og skrift ligger i `app/globals.css`.
