@@ -34,16 +34,6 @@ export function Seksjonstopp({
   );
 }
 
-export function Illustrasjonsmerke({ className = "" }: { className?: string }) {
-  return (
-    <span
-      className={`pointer-events-none rounded-full bg-black/45 px-2.5 py-1 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-white/85 backdrop-blur ${className}`}
-    >
-      Illustrasjon
-    </span>
-  );
-}
-
 const ikoner = [ShieldCheck, GraduationCap, FileCheck];
 
 export function Godkjenninger() {
@@ -91,7 +81,6 @@ export function Tjenestekort({ t, stor = false, i = 0 }: { t: Tjeneste; stor?: b
         className="object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.05]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/0" />
-      <Illustrasjonsmerke className="absolute right-3 top-3" />
       <div className="relative p-6 sm:p-7">
         <h3 className={`font-display text-white ${stor ? "text-4xl lg:text-5xl" : "text-[1.75rem]"} leading-tight`}>{t.tittel}</h3>
         <p className="mt-2 max-w-md text-white/75">{t.kort}</p>
@@ -131,7 +120,7 @@ export function UnderFlisen() {
               className="object-contain p-4"
             />
           </div>
-          <p className="mt-3 text-sm text-white/50">Illustrasjon. Det røde laget er membranen.</p>
+          <p className="mt-3 text-sm text-white/50">Det røde laget er membranen.</p>
         </div>
         <div className="order-1 lg:order-2">
           <Seksjonstopp
@@ -274,14 +263,12 @@ export function Sidetopp({
   tittel,
   ingress,
   bilde,
-  illustrasjon = true,
   children,
 }: {
   merkelapp: string;
   tittel: string;
   ingress?: string;
   bilde?: string;
-  illustrasjon?: boolean;
   children?: React.ReactNode;
 }) {
   return (
@@ -290,7 +277,6 @@ export function Sidetopp({
         <>
           <Image src={bilde} alt="" fill priority sizes="100vw" className="-z-10 animate-sakte-zoom object-cover opacity-45" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-grafitt via-grafitt/80 to-grafitt/30" />
-          {illustrasjon && <Illustrasjonsmerke className="absolute bottom-4 right-4" />}
         </>
       )}
       <div className="mx-auto max-w-7xl px-5 sm:px-8">

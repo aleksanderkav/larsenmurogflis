@@ -4,7 +4,6 @@ import { ArrowRight, Check, Phone } from "lucide-react";
 import Galleri from "@/components/Galleri";
 import {
   Godkjenninger,
-  Illustrasjonsmerke,
   KontaktSeksjon,
   Prosess,
   Seksjonstopp,
@@ -75,7 +74,6 @@ export default function Forside() {
             ))}
           </ul>
         </div>
-        <Illustrasjonsmerke className="absolute bottom-4 right-4 hidden sm:block" />
       </section>
 
       {/* Godkjenninger */}
@@ -155,7 +153,7 @@ export default function Forside() {
               mork
               merkelapp="Inspirasjon"
               tittel="Hva drømmer du om?"
-              ingress="Illustrasjoner av typen arbeid vi gjør. Ta med et bilde du liker på befaringen, så snakker vi om hva som passer hos deg."
+              ingress="Ideer til bad, gulv og vegger. Ta med et bilde du liker på befaringen, så snakker vi om hva som passer hos deg."
             />
           </div>
         </div>
@@ -170,7 +168,6 @@ export default function Forside() {
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 pt-16 font-display text-xl">
                 {b.tekst}
               </figcaption>
-              <Illustrasjonsmerke className="absolute right-3 top-3" />
             </figure>
           ))}
         </div>
@@ -235,7 +232,6 @@ export default function Forside() {
             </div>
           </div>
         </div>
-        <Illustrasjonsmerke className="absolute bottom-4 right-4" />
       </section>
 
       {/* Spørsmål */}

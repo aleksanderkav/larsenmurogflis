@@ -86,7 +86,7 @@ export const tjenester: Tjeneste[] = [
       "Fuging og silikon til slutt",
     ],
     bilde: "/bilder/illustrasjon/hero-bad.jpg",
-    bildetekst: "Illustrasjon av ferdig bad",
+    bildetekst: "Ferdig bad",
     ekteBilder: [
       { src: "/bilder/prosjekter/bad-marmor.jpg", tekst: "Vegger i marmorlook og gulv i fiskebein" },
       { src: "/bilder/prosjekter/membran-bad.jpg", tekst: "Membran på plass før flisen" },
@@ -106,7 +106,7 @@ export const tjenester: Tjeneste[] = [
       "Riktig lim og underlag for hver flis",
     ],
     bilde: "/bilder/illustrasjon/flislegging.jpg",
-    bildetekst: "Illustrasjon av flislegging",
+    bildetekst: "Flislegging",
     ekteBilder: [
       { src: "/bilder/prosjekter/fiskebeinsgulv.jpg", tekst: "Fiskebeinsmønster på gulvet" },
     ],
@@ -124,7 +124,7 @@ export const tjenester: Tjeneste[] = [
       "Ombygging og tilpasning av eksisterende mur",
     ],
     bilde: "/bilder/illustrasjon/murarbeid.jpg",
-    bildetekst: "Illustrasjon av murarbeid",
+    bildetekst: "Murarbeid",
     ekteBilder: [{ src: "/bilder/prosjekter/grunnmur.jpg", tekst: "Grunnmur i blokk" }],
   },
   {
@@ -140,7 +140,7 @@ export const tjenester: Tjeneste[] = [
       "Tørketid før flisen legges",
     ],
     bilde: "/bilder/illustrasjon/membran.jpg",
-    bildetekst: "Illustrasjon av membran i våtrom",
+    bildetekst: "Membran i våtrom",
     ekteBilder: [
       { src: "/bilder/prosjekter/membran-rom.jpg", tekst: "Membran smurt på gulv og vegg" },
     ],
@@ -158,7 +158,7 @@ export const tjenester: Tjeneste[] = [
       "Påstøp og utbedring av ujevne gulv",
     ],
     bilde: "/bilder/illustrasjon/avretting.jpg",
-    bildetekst: "Illustrasjon av avretting",
+    bildetekst: "Avretting",
     ekteBilder: [
       { src: "/bilder/prosjekter/avretting-varmekabler.jpg", tekst: "Avretting over varmekabler" },
     ],
@@ -176,7 +176,7 @@ export const tjenester: Tjeneste[] = [
       "Valg av farge og type fugemasse",
     ],
     bilde: "/bilder/illustrasjon/fuging.jpg",
-    bildetekst: "Illustrasjon av fuging",
+    bildetekst: "Fuging",
   },
   {
     slug: "fasadepuss",
@@ -191,7 +191,7 @@ export const tjenester: Tjeneste[] = [
       "Ferdig overflate klar for maling",
     ],
     bilde: "/bilder/illustrasjon/fasade.jpg",
-    bildetekst: "Illustrasjon av pusset fasade",
+    bildetekst: "Pusset fasade",
   },
   {
     slug: "terrasse-og-uteplass",
@@ -206,7 +206,7 @@ export const tjenester: Tjeneste[] = [
       "Fall som leder vannet bort",
     ],
     bilde: "/bilder/illustrasjon/terrasse.jpg",
-    bildetekst: "Illustrasjon av flislagt terrasse",
+    bildetekst: "Flislagt terrasse",
   },
   {
     slug: "reparasjon-og-vedlikehold",
@@ -221,7 +221,7 @@ export const tjenester: Tjeneste[] = [
       "Vurdering av årsak på befaring",
     ],
     bilde: "/bilder/illustrasjon/trapp.jpg",
-    bildetekst: "Illustrasjon av utbedret trapp",
+    bildetekst: "Utbedret trapp",
   },
 ];
 
@@ -306,7 +306,7 @@ export const sporsmal = [
   },
 ];
 
-// Inspirasjonsbilder. Dette er illustrasjoner, ikke bilder fra egne jobber.
+// Inspirasjonsbilder, laget med AI. Ikke bilder fra egne jobber, så de hører ikke hjemme under «Fra våre jobber».
 export const inspirasjon = [
   { src: "/bilder/illustrasjon/hyttebad.jpg", tekst: "Hyttebad med mørke fliser" },
   { src: "/bilder/illustrasjon/peis.jpg", tekst: "Peis kledd i skifer" },

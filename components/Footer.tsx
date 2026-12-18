@@ -77,7 +77,6 @@ export default function Footer() {
             <Link href="/personvern" className="hover:text-white">
               Personvern
             </Link>
-            <span>Bilder merket «illustrasjon» er laget for å vise typen arbeid.</span>
           </div>
         </div>
       </div>
