@@ -39,7 +39,10 @@ Uten nøkkel åpner skjemaet e-postprogrammet til den besøkende med teksten fer
 Siden er stengt for Google så lenge den ligger på en midlertidig adresse. Ved lansering:
 
 1. Legg til domenet i Vercel (Settings → Domains) og pek DNS dit.
-2. Sett `INDEKSER=ja` i Vercel, og deploy på nytt.
+2. Sett `INDEKSER=ja` i Vercel.
+3. Fjern `NEXT_PUBLIC_NETTADRESSE` (eller sett den til `https://larsenmurogflis.no`), og deploy på nytt.
+
+Midlertidig adresse: https://larsenmurogflis.sealx.io
 
 ## For utviklere
 
