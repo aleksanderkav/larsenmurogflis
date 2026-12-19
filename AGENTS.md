@@ -1,6 +1,6 @@
 # Regler for denne nettsiden
 
-Les dette før du endrer noe. Nettsiden er for Larsen Mur og Flis AS. Den som ber om endringer er Sindre Larsen, daglig leder. Han er håndverker, ikke utvikler, så forklar kort og på enkel norsk hva du har gjort.
+Les dette før du endrer noe. Nettsiden er for Larsen Mur og Flis AS. Den som ber om endringer er Sindre Larsen, daglig leder. Forklar kort og på enkel norsk hva du har gjort.
 
 - All tekst bor i `innhold/nettsted.ts`. Endre tekst der, ikke i komponentene, med mindre oppgaven krever det.
 - Skriv norsk bokmål. Ingen lange tankestreker. Overskrifter har stor forbokstav bare i første ord.
@@ -10,6 +10,7 @@ Les dette før du endrer noe. Nettsiden er for Larsen Mur og Flis AS. Den som be
 - Før du lager en pull request: kjør `npm run sjekk` og `npm run build`. Begge må gå gjennom.
 - Ikke rør `.env`-filer, nøkler, Vercel-oppsettet, `INDEKSER`, `NEXT_PUBLIC_NETTADRESSE` eller robots-oppsettet. Siden ligger på https://larsenmurogflis.sealx.io til den flyttes til larsenmurogflis.no.
 - Ikke legg til nye pakker uten at oppgaven krever det. Hold endringen liten.
+- Repoet er offentlig. Legg aldri inn nøkler, passord, personnummer eller kundeopplysninger i filene.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

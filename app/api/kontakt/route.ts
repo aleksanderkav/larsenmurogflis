@@ -6,13 +6,53 @@ export const runtime = "nodejs";
 const rens = (v: unknown, maks = 2000) =>
   typeof v === "string" ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, maks) : "";
 
+// Felt på én linje (navn, telefon og så videre) får aldri linjeskift, så de ikke kan lage ekstra e-posthoder.
+const linje = (v: unknown, maks: number) => rens(v, maks).replace(/[\r\n\t]+/g, " ").trim();
+
+// Enkel bremse: maks fem meldinger per IP-adresse i løpet av et kvarter.
+const VINDU_MS = 15 * 60 * 1000;
+const MAKS_PER_VINDU = 5;
+const forsok = new Map<string, number[]>();
+
+function forMange(ip: string) {
+  const na = Date.now();
+  const nylige = (forsok.get(ip) ?? []).filter((t) => na - t < VINDU_MS);
+  nylige.push(na);
+  forsok.set(ip, nylige);
+  if (forsok.size > 5000) forsok.clear();
+  return nylige.length > MAKS_PER_VINDU;
+}
+
+const MAKS_BYTES = 20_000;
+
 const html = (v: string) =>
   v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export async function POST(req: Request) {
+  // Bare skjemaet på denne siden kan sende. Nettlesere sender alltid Origin på slike forespørsler.
+  const origin = req.headers.get("origin");
+  const vert = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  let sammeSted = false;
+  try {
+    sammeSted = !!origin && !!vert && new URL(origin).host === vert;
+  } catch {}
+  if (!sammeSted) {
+    return Response.json({ melding: "Ugyldig forespørsel." }, { status: 403 });
+  }
+
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "ukjent";
+  if (forMange(ip)) {
+    return Response.json({ melding: "Du har sendt mange meldinger på kort tid. Ring oss, så tar vi det på telefon." }, { status: 429 });
+  }
+
   let data: Record<string, unknown>;
   try {
-    data = await req.json();
+    const raa = await req.text();
+    if (raa.length > MAKS_BYTES) {
+      return Response.json({ melding: "Meldingen er for lang." }, { status: 413 });
+    }
+    data = JSON.parse(raa);
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("ikke et objekt");
   } catch {
     return Response.json({ melding: "Ugyldig forespørsel." }, { status: 400 });
   }
@@ -22,11 +62,11 @@ export async function POST(req: Request) {
     return Response.json({ ok: true });
   }
 
-  const navn = rens(data.navn, 120);
-  const telefon = rens(data.telefon, 40);
-  const epost = rens(data.epost, 160);
-  const sted = rens(data.sted, 160);
-  const tjeneste = rens(data.tjeneste, 80);
+  const navn = linje(data.navn, 120);
+  const telefon = linje(data.telefon, 40);
+  const epost = linje(data.epost, 160);
+  const sted = linje(data.sted, 160);
+  const tjeneste = linje(data.tjeneste, 80);
   const melding = rens(data.melding, 4000);
 
   if (!navn || !telefon || !melding) {
