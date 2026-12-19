@@ -13,14 +13,25 @@ All tekst bor i én fil: [`innhold/nettsted.ts`](innhold/nettsted.ts).
 
 Feiler oppdateringen, blir den forrige versjonen liggende ute. Ingenting blir borte.
 
+## Endre siden med Codex i ChatGPT
+
+Du kan også be Codex gjøre endringene for deg. Det krever ChatGPT Plus eller høyere.
+
+1. Gå til chatgpt.com, start en ny oppgave og velg **Work in → Cloud**.
+2. Første gang: åpne **Select environment → Create environment**, velg repoet `larsenmurogflis` (trykk **Connect GitHub** hvis du blir spurt) og trykk **Get started**, så **Publish**.
+3. Skriv hva du vil ha endret, med vanlige ord.
+4. Se over endringene og lag en pull request. Trykk **Merge pull request** på GitHub, så er siden oppdatert etter et par minutter.
+
+Codex skal lese `AGENTS.md` før den endrer noe.
+
 ## Slik bytter eller legger du til bilder
 
 - Ekte bilder fra jobbene ligger i `public/bilder/prosjekter/`.
-- Illustrasjoner ligger i `public/bilder/illustrasjon/`. De er laget med KI og er merket «Illustrasjon» på siden.
+- Inspirasjonsbilder ligger i `public/bilder/illustrasjon/`. De er laget med KI og vises aldri under «Fra våre jobber».
 - Last opp et bilde med **Add file → Upload files** i riktig mappe, og legg det inn i `prosjekter` i `innhold/nettsted.ts`.
 - Stående bilder (3:4) passer best i galleriet. Hold bildene under 1 MB.
 
-Jo flere ekte bilder fra egne jobber, jo bedre. De kan gjerne erstatte illustrasjonene etter hvert.
+Jo flere ekte bilder fra egne jobber, jo bedre. De kan gjerne erstatte inspirasjonsbildene etter hvert.
 
 ## Kontaktskjemaet
 
