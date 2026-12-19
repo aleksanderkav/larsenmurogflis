@@ -55,6 +55,13 @@ Siden er stengt for Google så lenge den ligger på en midlertidig adresse. Ved 
 
 Midlertidig adresse: https://larsenmurogflis.sealx.io
 
+## Sikkerhet
+
+Repoet er offentlig. Alle kan lese koden, men bare de som er invitert kan endre den.
+
+- Legg aldri inn passord, nøkler eller kundeopplysninger i filene. Nøkler hører hjemme i Vercel (Settings → Environment Variables).
+- GitHub stopper opplastinger som inneholder kjente nøkler, og `main` kan ikke slettes eller skrives over.
+
 ## For utviklere
 
 ```bash
